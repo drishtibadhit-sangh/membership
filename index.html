@@ -144,7 +144,7 @@
       </div>
 
       <form id="form" method="post" action="__APPS_SCRIPT_URL__" target="sink" accept-charset="UTF-8" novalidate>
-        <p class="required-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+        <p class="required-note">Fields marked with an asterisk are required.</p>
 
         <div id="form-error" role="alert" hidden></div>
 
@@ -197,9 +197,9 @@
         </div>
 
         <div class="field">
-          <label for="assistance">Assistance Amount</label>
+          <label for="assistance">Donation</label>
           <input type="number" id="assistance" name="assistance" inputmode="numeric" min="0" step="1" aria-describedby="assistance-hint">
-          <p class="hint" id="assistance-hint">In rupees, if you are also giving a help amount. Leave empty if not.</p>
+          <p class="hint" id="assistance-hint">In rupees, if you are also giving a donation. Leave empty if not.</p>
         </div>
 
         <div class="field">
@@ -214,15 +214,21 @@
           <div class="date-row">
             <div>
               <label for="payDay">Day</label>
-              <select id="payDay" name="payDay" required></select>
+              <select id="payDay" name="payDay" required>
+                <option value="">Select</option>
+              </select>
             </div>
             <div>
               <label for="payMonth">Month</label>
-              <select id="payMonth" name="payMonth" required></select>
+              <select id="payMonth" name="payMonth" required>
+                <option value="">Select</option>
+              </select>
             </div>
             <div>
               <label for="payYear">Year</label>
-              <select id="payYear" name="payYear" required></select>
+              <select id="payYear" name="payYear" required>
+                <option value="">Select</option>
+              </select>
             </div>
           </div>
           <p class="error" id="date-error" hidden></p>
@@ -276,32 +282,25 @@
   var i;
   for (i = 1; i <= 31; i++) { daySel.add(new Option(String(i), String(i))); }
   for (i = 0; i < 12; i++) { monthSel.add(new Option(monthNames[i], String(i + 1))); }
-  var now = new Date();
-  var thisYear = now.getFullYear();
+  var thisYear = new Date().getFullYear();
   for (i = thisYear - 2; i <= thisYear + 1; i++) { yearSel.add(new Option(String(i), String(i))); }
-
-  function resetDate() {
-    daySel.value = String(now.getDate());
-    monthSel.value = String(now.getMonth() + 1);
-    yearSel.value = String(thisYear);
-  }
 
   function daysInMonth(month, year) {
     return new Date(Number(year), Number(month), 0).getDate();
   }
 
+  // Day list follows the chosen month and year; nothing is chosen for the person.
   function fixDays() {
-    var max = daysInMonth(monthSel.value, yearSel.value);
-    while (daySel.options.length > max) { daySel.remove(daySel.options.length - 1); }
-    while (daySel.options.length < max) {
-      var d = daySel.options.length + 1;
+    var max = (monthSel.value && yearSel.value) ? daysInMonth(monthSel.value, yearSel.value) : 31;
+    while (daySel.options.length > max + 1) { daySel.remove(daySel.options.length - 1); }
+    while (daySel.options.length < max + 1) {
+      var d = daySel.options.length;
       daySel.add(new Option(String(d), String(d)));
     }
-    if (Number(daySel.value) > max) { daySel.value = String(max); }
+    if (daySel.value !== '' && Number(daySel.value) > max) { daySel.value = ''; }
   }
   monthSel.addEventListener('change', fixDays);
   yearSel.addEventListener('change', fixDays);
-  resetDate();
   fixDays();
 
   function setError(input, errorEl, message) {
@@ -360,8 +359,8 @@
     }
 
     if (!daySel.value || !monthSel.value || !yearSel.value) {
-      setError(null, document.getElementById('date-error'), 'Choose the payment date.');
-      problems.push(daySel);
+      setError(null, document.getElementById('date-error'), 'Choose the day, month and year of payment.');
+      problems.push(!daySel.value ? daySel : (!monthSel.value ? monthSel : yearSel));
     } else {
       setError(null, document.getElementById('date-error'), '');
     }
@@ -380,6 +379,11 @@
   Array.prototype.forEach.call(document.querySelectorAll('input[name="feeType"]'), function (el) {
     el.addEventListener('change', function () {
       setError(null, document.getElementById('feeType-error'), '');
+    });
+  });
+  [daySel, monthSel, yearSel].forEach(function (el) {
+    el.addEventListener('change', function () {
+      setError(null, document.getElementById('date-error'), '');
     });
   });
 
@@ -415,7 +419,6 @@
     statusEl.textContent = '';
     submitBtn.disabled = false;
     form.reset();
-    resetDate();
     fixDays();
     thanks.focus();
   });
