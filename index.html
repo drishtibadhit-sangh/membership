@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>सदस्यता शुल्क — दृष्टिबाधित कार्मिक संघ (राजस्थान)</title>
+<title>Membership fee - Drishtibadhit Karmik Sangh (Rajasthan)</title>
 <style>
   :root{
     --ink:#111;
     --muted:#444;
-    --line:#c9c9c9;
+    --line:#767676;
     --brand:#0b4f9e;
     --brand-dark:#083a75;
     --ok-bg:#e8f5e9;
-    --ok-line:#2e7d32;
-    --warn-bg:#fff8e1;
-    --warn-line:#8d6e00;
+    --ok-line:#1b5e20;
+    --note-bg:#fff8e1;
+    --note-line:#6b5200;
+    --err:#b00020;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -22,127 +23,142 @@
     margin:0;
     background:#fff;
     color:var(--ink);
-    font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-    font-size:1.15rem;
-    line-height:1.7;
+    font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans","Noto Sans Devanagari",sans-serif;
+    font-size:1.125rem;
+    line-height:1.65;
   }
   .wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
-  a.skip{
-    position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:9;
-  }
+  a.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.75rem 1rem;z-index:9}
   a.skip:focus{left:.5rem;top:.5rem}
-  header.site{border-bottom:3px solid var(--brand);padding-bottom:.75rem;margin-bottom:1.25rem}
-  .org{font-size:1.05rem;font-weight:700;color:var(--brand-dark);margin:0 0 .25rem}
+
+  header.site{border-bottom:4px solid var(--brand);padding-bottom:.85rem;margin-bottom:1.5rem}
+  .org{font-size:1.15rem;font-weight:700;color:var(--brand-dark);margin:0 0 .15rem;letter-spacing:.01em}
   .place{font-size:1rem;color:var(--muted);margin:0}
-  h1{font-size:1.7rem;line-height:1.35;margin:1rem 0 .5rem}
-  h2{font-size:1.35rem;margin:2rem 0 .6rem;border-left:6px solid var(--brand);padding-left:.6rem}
-  p{margin:.6rem 0}
-  ol,ul{padding-left:1.6rem}
-  li{margin:.5rem 0}
-  .note{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:.5rem;padding:.75rem 1rem}
-  .qr-box{
-    border:3px dashed var(--line);
-    border-radius:.75rem;
-    padding:1rem;
-    text-align:center;
-    background:#fafafa;
-  }
+
+  h1{font-size:1.8rem;line-height:1.3;margin:1rem 0 .6rem;color:#000}
+  h2{font-size:1.4rem;line-height:1.35;margin:2.25rem 0 .75rem;color:#000;border-left:6px solid var(--brand);padding-left:.65rem}
+  p{margin:.75rem 0}
+  ol,ul{padding-left:1.7rem;margin:.75rem 0}
+  li{margin:.6rem 0}
+
+  .note{background:var(--note-bg);border:2px solid var(--note-line);border-radius:.5rem;padding:.9rem 1rem}
+
+  .qr-box{border:3px dashed var(--line);border-radius:.75rem;padding:1rem;text-align:center;background:#fafafa}
   .qr-box img{display:block;max-width:100%;height:auto;margin:0 auto}
-  .qr-box p{margin:.25rem 0;color:var(--muted)}
-  form{background:#f7f9fc;border:2px solid var(--line);border-radius:.75rem;padding:1rem;margin-top:1rem}
-  .field{margin:1.1rem 0}
-  .field > label,.field > .label{display:block;font-weight:700;font-size:1.1rem;margin-bottom:.35rem;color:#111}
-  .req{color:#b00020;font-weight:700}
-  .hint{font-size:.95rem;color:var(--muted);margin:.25rem 0 0}
+  .qr-box p{margin:.3rem 0;color:var(--muted)}
+
+  form{background:#f5f8fc;border:2px solid var(--line);border-radius:.75rem;padding:1rem;margin-top:1rem}
+  .field{margin:1.35rem 0}
+  .field > label,.field > .label{display:block;font-weight:700;font-size:1.15rem;margin-bottom:.4rem;color:#000}
+  .req{color:var(--err);font-weight:700}
+  .hint{font-size:1rem;color:var(--muted);margin:.35rem 0 0}
+  .required-note{font-size:1rem;color:var(--muted);margin:.25rem 0 1rem}
+
   input[type=text],input[type=tel],input[type=number],select{
     width:100%;
     font:inherit;
     font-size:1.15rem;
-    padding:.65rem .7rem;
-    border:2px solid #6b6b6b;
+    min-height:3.25rem;
+    padding:.7rem .75rem;
+    border:2px solid var(--line);
     border-radius:.4rem;
     background:#fff;
-    color:#111;
+    color:#000;
   }
-  input:focus,select:focus,button:focus{outline:4px solid #ffbf47;outline-offset:2px}
-  fieldset{border:0;padding:0;margin:1.1rem 0}
-  legend{font-weight:700;font-size:1.1rem;padding:0;margin-bottom:.35rem}
-  .choice{display:block;margin:.4rem 0}
-  .choice input{width:1.4rem;height:1.4rem;margin-right:.5rem;vertical-align:-.2rem}
-  .date-row{display:flex;gap:.5rem;flex-wrap:wrap}
-  .date-row > div{flex:1 1 6rem}
-  .date-row label{display:block;font-size:1rem;font-weight:600;margin-bottom:.2rem}
+  input:focus,select:focus,button:focus,a:focus{outline:3px solid var(--brand);outline-offset:3px}
+  input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err);border-width:3px}
+
+  fieldset{border:0;padding:0;margin:1.35rem 0}
+  legend{font-weight:700;font-size:1.15rem;padding:0;margin-bottom:.4rem;color:#000}
+  .choice{display:flex;align-items:center;min-height:3rem;margin:.35rem 0;font-size:1.1rem;cursor:pointer}
+  .choice input{width:1.5rem;height:1.5rem;margin:0 .6rem 0 0;flex:0 0 auto}
+  .date-row{display:flex;gap:.6rem;flex-wrap:wrap}
+  .date-row > div{flex:1 1 7rem}
+  .date-row label{display:block;font-size:1rem;font-weight:600;margin-bottom:.25rem}
+
   button{
     font:inherit;font-size:1.2rem;font-weight:700;
-    background:var(--brand);color:#fff;border:0;border-radius:.5rem;
-    padding:.9rem 1.4rem;cursor:pointer;width:100%;margin-top:.5rem;
+    background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:.5rem;
+    min-height:3.5rem;padding:.9rem 1.4rem;cursor:pointer;width:100%;margin-top:.75rem;
   }
-  button:hover{background:var(--brand-dark)}
-  button[disabled]{background:#7d7d7d;cursor:wait}
-  .status{margin:.75rem 0 0;font-weight:600}
-  #thanks{
-    background:var(--ok-bg);border:3px solid var(--ok-line);border-radius:.75rem;
-    padding:1rem;margin-top:1rem;
+  button:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+  button[disabled]{background:#5f5f5f;border-color:#5f5f5f;cursor:wait}
+
+  .error{color:var(--err);font-weight:700;margin:.35rem 0 0}
+  .error::before{content:"Error: "}
+  #form-error{
+    background:#fdecea;border:3px solid var(--err);border-radius:.5rem;
+    padding:.85rem 1rem;margin:0 0 1rem;font-weight:700;color:#7a0016;
   }
+  .status{margin:.85rem 0 0;font-weight:700}
+
+  #thanks{background:var(--ok-bg);border:3px solid var(--ok-line);border-radius:.75rem;padding:1rem;margin-top:1rem}
   #thanks h2{margin-top:0;border-left:0;padding-left:0}
-  footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.98rem;color:var(--muted)}
+
+  footer{margin-top:2.5rem;border-top:2px solid var(--line);padding-top:1rem;font-size:1rem;color:var(--muted)}
   [hidden]{display:none !important}
 </style>
 </head>
 <body>
-<a class="skip" href="#fee-form">सीधे फ़ॉर्म पर जाएँ</a>
+<a class="skip" href="#fee-form">Skip to the form</a>
 
 <div class="wrap">
   <header class="site">
-    <p class="org">दृष्टिबाधित कार्मिक संघ (राजस्थान)</p>
-    <p class="place">जयपुर</p>
-    <h1>सदस्यता शुल्क और नवीनीकरण शुल्क जमा करें</h1>
+    <p class="org">Drishtibadhit Karmik Sangh (Rajasthan)</p>
+    <p class="place">Jaipur</p>
+    <h1>Pay your membership fee or renewal fee</h1>
   </header>
 
   <main>
-    <p>संघ के सदस्य यहाँ से अपना सदस्यता शुल्क या नवीनीकरण शुल्क जमा कर सकते हैं। भुगतान QR कोड से होगा और उसके बाद नीचे दिया फ़ॉर्म भरना है।</p>
+    <p>Members of the sangh can pay their membership fee or renewal fee on this page. Payment is by QR code, and after paying you fill in the form below.</p>
 
-    <section aria-labelledby="steps">
-      <h2 id="steps">भुगतान कैसे करें</h2>
+    <section aria-labelledby="steps-heading">
+      <h2 id="steps-heading">How to pay</h2>
       <ol>
-        <li>नीचे दिया QR कोड अपने UPI ऐप से स्कैन करें। (PhonePe, Google Pay, Paytm या अपने बैंक का ऐप)</li>
-        <li>जितनी राशि देनी है, भरकर भुगतान पूरा करें।</li>
-        <li>भुगतान के बाद ऐप में दिखने वाला UPI reference number (UTR) नोट कर लें।</li>
-        <li>नीचे फ़ॉर्म में अपना विवरण भरें और Submit दबाएँ।</li>
+        <li>Scan the QR code below with your UPI app. (PhonePe, Google Pay, Paytm, or your bank's app)</li>
+        <li>Enter the amount you are paying and complete the payment.</li>
+        <li>After paying, note the UPI reference number (UTR) shown in your app.</li>
+        <li>Fill in the form below with your details and press Submit.</li>
       </ol>
-      <p class="note">पैसा सीधे संघ के बैंक खाते में जाता है। फ़ॉर्म भरने से भुगतान की पुष्टि नहीं होती, इसलिए संघ आपका UPI reference number बैंक के हिसाब से मिलाकर पुष्टि करेगा।</p>
+      <p class="note">The money goes straight to the sangh's bank account. Filling this form does not confirm your payment, so the sangh will match your UPI reference number against the bank statement.</p>
     </section>
 
     <section aria-labelledby="qr-heading">
-      <h2 id="qr-heading">संघ का UPI QR कोड</h2>
-      <!-- QR image: put the file named upi-qr.png next to this page and it appears here automatically. -->
+      <h2 id="qr-heading">Sangh UPI QR code</h2>
+      <!-- QR image: put a file named upi-qr.png next to this page and it appears here automatically. -->
       <div class="qr-box">
-        <img id="upiQr" src="upi-qr.png" alt="संघ का UPI QR कोड" width="320" height="320" hidden>
-        <p id="qrPlaceholder"><strong>यहाँ संघ का UPI QR कोड लगेगा।</strong></p>
-        <p>QR कोड की तस्वीर अभी जोड़ी नहीं गई है।</p>
+        <img id="upiQr" src="upi-qr.png" alt="Sangh UPI QR code" width="320" height="320" hidden>
+        <p id="qrPlaceholder"><strong>The sangh's UPI QR code will appear here.</strong></p>
+        <p>The QR image has not been added yet.</p>
       </div>
     </section>
 
     <section id="fee-form" aria-labelledby="form-heading">
-      <h2 id="form-heading">सदस्यता शुल्क का विवरण</h2>
+      <h2 id="form-heading">Membership fee details</h2>
 
-      <div id="thanks" tabindex="-1" hidden>
-        <h2>धन्यवाद</h2>
-        <p>आपका विवरण भेज दिया गया है। संघ आपका भुगतान बैंक के हिसाब से मिलाकर पुष्टि करेगा।</p>
-        <p>एक और प्रविष्टि भेजनी हो तो नीचे दिया बटन दबाएँ।</p>
-        <button type="button" id="againBtn">फिर से फ़ॉर्म भरें</button>
+      <div id="thanks" tabindex="-1" role="status" hidden>
+        <h2>Thank you</h2>
+        <p>Your details have been submitted. The sangh will match your payment against the bank statement and confirm it.</p>
+        <p>To send another entry, use the button below.</p>
+        <button type="button" id="againBtn">Fill the form again</button>
       </div>
 
-      <form id="form" method="post" action="__APPS_SCRIPT_URL__" target="sink" accept-charset="UTF-8">
+      <form id="form" method="post" action="__APPS_SCRIPT_URL__" target="sink" accept-charset="UTF-8" novalidate>
+        <p class="required-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+        <div id="form-error" role="alert" hidden></div>
+
         <div class="field">
           <label for="memberName">Member Name <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="memberName" name="memberName" autocomplete="name" required>
+          <input type="text" id="memberName" name="memberName" autocomplete="name" required aria-describedby="memberName-error">
+          <p class="error" id="memberName-error" hidden></p>
         </div>
 
         <div class="field">
           <label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
-          <input type="tel" id="mobile" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required aria-describedby="mobile-hint">
+          <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10" autocomplete="tel" required aria-describedby="mobile-hint mobile-error">
           <p class="hint" id="mobile-hint">10 digits, without +91.</p>
+          <p class="error" id="mobile-error" hidden></p>
         </div>
 
         <div class="field">
@@ -160,37 +176,40 @@
           <input type="text" id="district" name="district">
         </div>
 
-        <fieldset>
+        <fieldset aria-describedby="feeType-error">
           <legend>Fee Type <span class="req" aria-hidden="true">*</span></legend>
           <label class="choice" for="feeMembership">
             <input type="radio" id="feeMembership" name="feeType" value="Membership Fee" required>
-            Membership Fee
+            <span>Membership Fee</span>
           </label>
           <label class="choice" for="feeRenewal">
             <input type="radio" id="feeRenewal" name="feeType" value="Renewal Fee">
-            Renewal Fee
+            <span>Renewal Fee</span>
           </label>
+          <p class="error" id="feeType-error" hidden></p>
         </fieldset>
 
         <div class="field">
           <label for="amount">Amount <span class="req" aria-hidden="true">*</span></label>
-          <input type="number" id="amount" name="amount" inputmode="numeric" min="1" step="1" required>
-          <p class="hint">In rupees. One amount for either fee type.</p>
+          <input type="number" id="amount" name="amount" inputmode="numeric" min="1" step="1" required aria-describedby="amount-hint amount-error">
+          <p class="hint" id="amount-hint">In rupees. One amount for either fee type.</p>
+          <p class="error" id="amount-error" hidden></p>
         </div>
 
         <div class="field">
           <label for="assistance">Assistance Amount</label>
-          <input type="number" id="assistance" name="assistance" inputmode="numeric" min="0" step="1">
-          <p class="hint">In rupees, if you are also giving a help amount. Leave empty if not.</p>
+          <input type="number" id="assistance" name="assistance" inputmode="numeric" min="0" step="1" aria-describedby="assistance-hint">
+          <p class="hint" id="assistance-hint">In rupees, if you are also giving a help amount. Leave empty if not.</p>
         </div>
 
         <div class="field">
           <label for="upiRef">UPI Reference Number <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="upiRef" name="upiRef" autocomplete="off" autocapitalize="characters" minlength="6" required aria-describedby="upi-hint">
+          <input type="text" id="upiRef" name="upiRef" autocomplete="off" autocapitalize="characters" required aria-describedby="upi-hint upi-error">
           <p class="hint" id="upi-hint">Required. The reference number (UTR) shown in your UPI app after payment. The form will not submit without it.</p>
+          <p class="error" id="upi-error" hidden></p>
         </div>
 
-        <fieldset>
+        <fieldset aria-describedby="date-error">
           <legend>Payment Date <span class="req" aria-hidden="true">*</span></legend>
           <div class="date-row">
             <div>
@@ -206,26 +225,28 @@
               <select id="payYear" name="payYear" required></select>
             </div>
           </div>
+          <p class="error" id="date-error" hidden></p>
         </fieldset>
 
         <button type="submit" id="submitBtn">Submit</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
 
-      <iframe name="sink" id="sink" title="फ़ॉर्म भेजने का माध्यम" tabindex="-1" aria-hidden="true"
+      <iframe name="sink" id="sink" title="Form submission target" tabindex="-1" aria-hidden="true"
               style="position:absolute;width:1px;height:1px;left:-9999px;border:0"></iframe>
     </section>
   </main>
 
   <footer>
-    <p>दृष्टिबाधित कार्मिक संघ (राजस्थान), जयपुर। यह पेज सिर्फ़ सदस्यता शुल्क जमा करने के लिए है।</p>
+    <p>Drishtibadhit Karmik Sangh (Rajasthan), Jaipur. This page is only for paying the membership fee.</p>
   </footer>
 </div>
 
 <script>
 (function () {
   var form = document.getElementById('form');
-  var status = document.getElementById('status');
+  var statusEl = document.getElementById('status');
+  var formError = document.getElementById('form-error');
   var thanks = document.getElementById('thanks');
   var sink = document.getElementById('sink');
   var submitBtn = document.getElementById('submitBtn');
@@ -246,27 +267,24 @@
     qrPlaceholder.hidden = false;
   });
 
-  // Payment date: fill day / month / year, defaulting to today.
+  // Payment date: day, month and year, defaulting to today.
   var daySel = document.getElementById('payDay');
   var monthSel = document.getElementById('payMonth');
   var yearSel = document.getElementById('payYear');
   var monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'];
   var i;
-  for (i = 1; i <= 31; i++) {
-    daySel.add(new Option(String(i), String(i)));
-  }
-  for (i = 0; i < 12; i++) {
-    monthSel.add(new Option(monthNames[i], String(i + 1)));
-  }
+  for (i = 1; i <= 31; i++) { daySel.add(new Option(String(i), String(i))); }
+  for (i = 0; i < 12; i++) { monthSel.add(new Option(monthNames[i], String(i + 1))); }
   var now = new Date();
   var thisYear = now.getFullYear();
-  for (i = thisYear - 2; i <= thisYear + 1; i++) {
-    yearSel.add(new Option(String(i), String(i)));
+  for (i = thisYear - 2; i <= thisYear + 1; i++) { yearSel.add(new Option(String(i), String(i))); }
+
+  function resetDate() {
+    daySel.value = String(now.getDate());
+    monthSel.value = String(now.getMonth() + 1);
+    yearSel.value = String(thisYear);
   }
-  daySel.value = String(now.getDate());
-  monthSel.value = String(now.getMonth() + 1);
-  yearSel.value = String(thisYear);
 
   function daysInMonth(month, year) {
     return new Date(Number(year), Number(month), 0).getDate();
@@ -274,45 +292,117 @@
 
   function fixDays() {
     var max = daysInMonth(monthSel.value, yearSel.value);
-    while (daySel.options.length > max) {
-      daySel.remove(daySel.options.length - 1);
-    }
+    while (daySel.options.length > max) { daySel.remove(daySel.options.length - 1); }
     while (daySel.options.length < max) {
       var d = daySel.options.length + 1;
       daySel.add(new Option(String(d), String(d)));
     }
-    if (Number(daySel.value) > max) {
-      daySel.value = String(max);
-    }
+    if (Number(daySel.value) > max) { daySel.value = String(max); }
   }
   monthSel.addEventListener('change', fixDays);
   yearSel.addEventListener('change', fixDays);
+  resetDate();
   fixDays();
 
-  upiRef.addEventListener('input', function () {
-    upiRef.setCustomValidity('');
+  function setError(input, errorEl, message) {
+    if (message) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+      if (input) { input.setAttribute('aria-invalid', 'true'); }
+    } else {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+      if (input) { input.removeAttribute('aria-invalid'); }
+    }
+  }
+
+  function validate() {
+    var problems = [];
+
+    var name = document.getElementById('memberName');
+    if (name.value.trim() === '') {
+      setError(name, document.getElementById('memberName-error'), 'Enter the member name.');
+      problems.push(name);
+    } else {
+      setError(name, document.getElementById('memberName-error'), '');
+    }
+
+    var mobile = document.getElementById('mobile');
+    if (!/^[0-9]{10}$/.test(mobile.value.trim())) {
+      setError(mobile, document.getElementById('mobile-error'), 'Enter the 10 digit mobile number, without +91.');
+      problems.push(mobile);
+    } else {
+      setError(mobile, document.getElementById('mobile-error'), '');
+    }
+
+    var feeChecked = document.querySelector('input[name="feeType"]:checked');
+    if (!feeChecked) {
+      setError(null, document.getElementById('feeType-error'), 'Choose Membership Fee or Renewal Fee.');
+      problems.push(document.getElementById('feeMembership'));
+    } else {
+      setError(null, document.getElementById('feeType-error'), '');
+    }
+
+    var amount = document.getElementById('amount');
+    if (amount.value === '' || Number(amount.value) <= 0) {
+      setError(amount, document.getElementById('amount-error'), 'Enter the amount you paid.');
+      problems.push(amount);
+    } else {
+      setError(amount, document.getElementById('amount-error'), '');
+    }
+
+    upiRef.value = upiRef.value.trim();
+    if (upiRef.value.length < 6) {
+      setError(upiRef, document.getElementById('upi-error'), 'Enter the UPI reference number (UTR) from your payment.');
+      problems.push(upiRef);
+    } else {
+      setError(upiRef, document.getElementById('upi-error'), '');
+    }
+
+    if (!daySel.value || !monthSel.value || !yearSel.value) {
+      setError(null, document.getElementById('date-error'), 'Choose the payment date.');
+      problems.push(daySel);
+    } else {
+      setError(null, document.getElementById('date-error'), '');
+    }
+
+    return problems;
+  }
+
+  ['memberName', 'mobile', 'amount', 'upiRef'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') {
+        setError(el, document.getElementById(id + '-error'), '');
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="feeType"]'), function (el) {
+    el.addEventListener('change', function () {
+      setError(null, document.getElementById('feeType-error'), '');
+    });
   });
 
   form.addEventListener('submit', function (e) {
-    upiRef.value = upiRef.value.trim();
-    if (upiRef.value.length < 6) {
+    var problems = validate();
+    if (problems.length > 0) {
       e.preventDefault();
-      upiRef.setCustomValidity('Please enter the UPI reference number.');
-      upiRef.reportValidity();
+      formError.textContent = problems.length === 1
+        ? 'Your form has not been sent. Please correct the field marked below.'
+        : 'Your form has not been sent. Please correct the ' + problems.length + ' fields marked below.';
+      formError.hidden = false;
+      problems[0].focus();
       return;
     }
-    upiRef.setCustomValidity('');
-    if (!form.checkValidity()) {
-      return; // the browser shows what is missing
-    }
+    formError.hidden = true;
     sent = true;
     submitBtn.disabled = true;
-    status.textContent = 'भेजा जा रहा है…';
+    statusEl.textContent = 'Sending your details...';
     timer = window.setTimeout(function () {
       if (!sent) { return; }
       sent = false;
       submitBtn.disabled = false;
-      status.textContent = 'पुष्टि नहीं दिखी। कृपया Submit फिर से दबाएँ।';
+      statusEl.textContent = 'No confirmation came back. Please press Submit again.';
     }, 20000);
   });
 
@@ -322,12 +412,10 @@
     window.clearTimeout(timer);
     form.hidden = true;
     thanks.hidden = false;
-    status.textContent = '';
+    statusEl.textContent = '';
     submitBtn.disabled = false;
     form.reset();
-    daySel.value = String(now.getDate());
-    monthSel.value = String(now.getMonth() + 1);
-    yearSel.value = String(thisYear);
+    resetDate();
     fixDays();
     thanks.focus();
   });
