@@ -203,10 +203,9 @@
         </div>
 
         <div class="field">
-          <label for="upiRef">UPI Reference Number <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="upiRef" name="upiRef" autocomplete="off" autocapitalize="characters" required aria-describedby="upi-hint upi-error">
-          <p class="hint" id="upi-hint">Required. The reference number (UTR) shown in your UPI app after payment. The form will not submit without it.</p>
-          <p class="error" id="upi-error" hidden></p>
+          <label for="upiRef">UPI Reference Number</label>
+          <input type="text" id="upiRef" name="upiRef" autocomplete="off" autocapitalize="characters" aria-describedby="upi-hint">
+          <p class="hint" id="upi-hint">Optional. The reference number (UTR) shown in your UPI app after payment. Adding it helps the sangh match your payment.</p>
         </div>
 
         <fieldset aria-describedby="date-error">
@@ -351,12 +350,6 @@
     }
 
     upiRef.value = upiRef.value.trim();
-    if (upiRef.value.length < 6) {
-      setError(upiRef, document.getElementById('upi-error'), 'Enter the UPI reference number (UTR) from your payment.');
-      problems.push(upiRef);
-    } else {
-      setError(upiRef, document.getElementById('upi-error'), '');
-    }
 
     if (!daySel.value || !monthSel.value || !yearSel.value) {
       setError(null, document.getElementById('date-error'), 'Choose the day, month and year of payment.');
@@ -368,7 +361,7 @@
     return problems;
   }
 
-  ['memberName', 'mobile', 'amount', 'upiRef'].forEach(function (id) {
+  ['memberName', 'mobile', 'amount'].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener('input', function () {
       if (el.getAttribute('aria-invalid') === 'true') {
